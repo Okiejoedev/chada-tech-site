@@ -12,24 +12,24 @@ window.CHADA = {
 
   /* ---- Free class (change these 5 lines for every monthly class) ---- */
   freeClass: {
-    code: "free-2026-11-28",                 // saved with each registration
-    dateLabel: "Saturday 28 November 2026",
-    shortLabel: "Sat 28 Nov",                 // used on buttons
+    code: "free-next",                       // saved with each registration, e.g. "free-2026-12-13"
+    dateLabel: "",                           // e.g. "Saturday 13 December 2026". Empty = "next class" mode
+    shortLabel: "",                          // e.g. "Sat 13 Dec"
     timeLabel: "11:00 am (WAT)",             // CONFIRM: 11 am or 4 pm
-    startISO: "2026-11-28T11:00:00+01:00",   // CONFIRM: same time, used for "Add to calendar"
+    startISO: "",                            // e.g. "2026-12-13T11:00:00+01:00" (for "Add to calendar")
     minutes: 45,
     meetLink: "",                            // Google Meet link
     showMeetLinkOnThanksPage: false          // CONFIRM: false = "we'll send it on the day"
   },
 
   /* ---- Contact and community (CONFIRM) ---- */
-  whatsappCommunityLink: "",                 // https://chat.whatsapp.com/...
+  whatsappCommunityLink: "https://whatsapp.com/channel/0029Vb83f2ICXC3QZ5e1EO07", // WhatsApp channel
   businessWhatsapp: "",                      // display format, e.g. "0801 234 5678"
   businessWhatsappIntl: "",                  // digits only, e.g. "2348012345678" (for wa.me links)
   contactEmail: "",                          // CONFIRM: e.g. a Gmail for privacy requests
   tutorLinkedIn: "",                         // CONFIRM Joseph's LinkedIn URL
   socials: {                                 // full profile links; empty = hidden
-    instagram: "",
+    instagram: "https://instagram.com/chadatech",
     tiktok: "",
     facebook: "",
     x: ""
@@ -45,7 +45,7 @@ window.CHADA = {
                     paystackLink: "" }
   },
   foundingPlaces: 10,
-  cohortStartLabel: "Saturday 5 December 2026",
+  cohortStartLabel: "",                       // empty = "Join any Saturday"
 
   /* ---- Policies (CONFIRM) ---- */
   refundDays: 7,

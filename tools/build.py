@@ -9,10 +9,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://chadatech.com"
 if "--url" in sys.argv:
     SITE_URL = sys.argv[sys.argv.index("--url") + 1].rstrip("/")
-VER = "3"
+VER = "4"
 
-OG_TITLE = "Chada Tech: learn to use AI on your phone"
-OG_DESC = "Free live class Sat 28 Nov. Reply faster, sell more and get paid with AI."
+OG_TITLE = "Chada Tech: learn AI the practical way"
+OG_DESC = "Live online AI classes every Saturday, practical ebooks and a free class to start. Use AI at work the same day."
 
 def head(title, desc, path, R, noindex=False, og_title=None, og_desc=None):
     url = SITE_URL + "/" + path
@@ -55,42 +55,42 @@ def header(R):
   <div class="wrap">
     <a class="logo" href="{R or './'}" aria-label="Chada Tech home"><img src="{R}assets/img/chada-tech-logo-horizontal-navy.svg" alt="Chada Tech" width="145" height="40"></a>
     <nav class="nav" aria-label="Main">
-      <a href="{R}store/">Ebook store</a>
+      <a href="{R}inner-circle/">Classes</a>
+      <a href="{R}store/">Ebooks</a>
       <a href="{R}free-class/">Free class</a>
-      <a href="{R}inner-circle/">Inner Circle</a>
       <a href="{R}account/" data-account-link>Sign in</a>
-      <a class="btn btn-sm" href="{R}free-class/">Join the free class</a>
+      <a class="btn btn-sm" href="{R}free-class/">Start free</a>
     </nav>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false">{MENU_SVG}</button>
   </div>
   <div class="mobile-nav">
-    <a href="{R}store/">Ebook store</a>
+    <a href="{R}inner-circle/">Classes (Inner Circle)</a>
+    <a href="{R}store/">Ebooks</a>
     <a href="{R}free-class/">Free class</a>
-    <a href="{R}inner-circle/">Inner Circle</a>
     <a href="{R or './'}#faq">FAQ</a>
     <a href="{R}account/" data-account-link>Sign in</a>
-    <a class="btn" href="{R}free-class/">Join the free class</a>
+    <a class="btn" href="{R}free-class/">Start with a free class</a>
   </div>
 </header>
 """
 
 def footer(R, bar=True, extra_js=""):
-    sticky = f"""<div class="sticky-bar"><a class="btn" href="{R}free-class/">Join the free class</a></div>""" if bar else ""
+    sticky = f"""<div class="sticky-bar"><a class="btn" href="{R}free-class/">Start with a free AI class</a></div>""" if bar else ""
     return f"""<footer class="site-footer">
   <div class="wrap">
     <div class="fgrid">
       <div>
         <img class="flogo" src="{R}assets/img/chada-tech-logo-horizontal-white.svg" alt="Chada Tech" width="145" height="40">
-        <p>Learn to use AI on your phone to reply faster, sell more and get paid. Live classes every Saturday.</p>
+        <p>Practical AI training for real work. Live online classes every Saturday, step-by-step ebooks and a community that helps you use AI the same day.</p>
+        <div class="footer-cta"><a class="btn btn-sm btn-white" href="#" data-c-href="whatsappCommunityLink" target="_blank" rel="noopener">Follow our WhatsApp channel</a></div>
       </div>
       <div>
-        <h4>Learn</h4>
+        <h4>Learn AI</h4>
         <ul>
           <li><a href="{R}free-class/">Free class</a></li>
-          <li><a href="{R}inner-circle/">Inner Circle</a></li>
-          <li><a href="{R}store/">Ebook store</a></li>
+          <li><a href="{R}store/">Ebooks</a></li>
           <li><a href="{R}account/">My library</a></li>
-          <li><a href="#" data-c-href="whatsappCommunityLink" target="_blank" rel="noopener">WhatsApp community</a></li>
+          <li><a href="{R}inner-circle/">Classes</a></li>
         </ul>
       </div>
       <div data-follow>
@@ -100,6 +100,7 @@ def footer(R, bar=True, extra_js=""):
           <li><a href="#" data-c-href="socials.tiktok" target="_blank" rel="noopener">TikTok</a></li>
           <li><a href="#" data-c-href="socials.facebook" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="#" data-c-href="socials.x" target="_blank" rel="noopener">X</a></li>
+          <li><a href="#" data-c-href="whatsappCommunityLink" target="_blank" rel="noopener">WhatsApp channel</a></li>
         </ul>
       </div>
     </div>
@@ -292,17 +293,17 @@ def TRACKS_HTML(R):
     return f"""<div class="grid grid-3 mt2">
       <div class="track">
         <span class="badge" data-track-badge="business">Open</span>
-        <h3>Business</h3>
-        <p class="for">You sell, run a business or are starting one.</p>
+        <h3>Business path</h3>
+        <p class="for">You sell, run a business or are starting one. Learn to sell, market and run things faster with AI.</p>
         <p class="price" data-price="business">₦50,000</p>
         <p class="per">per 3 months · <span data-month="business"></span></p>
         <ul><li>A 50-minute live class every Saturday</li><li>Recording, handout and a practical task</li><li>Your WhatsApp replies set up with you in Week 1</li><li>Every Chada Tech ebook free (30 titles)</li><li>Founding members keep this price at renewal</li></ul>
-        <a class="btn" data-track-btn="business" href="{R}join/?track=business">Join the Business track</a>
+        <a class="btn" data-track-btn="business" href="{R}join/?track=business">Join the Business path</a>
       </div>
       <div class="track">
         <span class="badge" data-track-badge="professional">Waitlist</span>
-        <h3>Professional</h3>
-        <p class="for">You work, or you're between jobs.</p>
+        <h3>Professional path</h3>
+        <p class="for">You work, or you're between jobs. Use AI to do your job better and stand out.</p>
         <p class="price" data-price="professional">₦20,000</p>
         <p class="per">per 3 months · <span data-month="professional"></span></p>
         <ul><li>Live Saturday classes for work</li><li>Recordings and practical tasks</li><li>Monthly AI update</li></ul>
@@ -310,8 +311,8 @@ def TRACKS_HTML(R):
       </div>
       <div class="track">
         <span class="badge" data-track-badge="student">Waitlist</span>
-        <h3>Student</h3>
-        <p class="for">You're a student (proof needed).</p>
+        <h3>Student path</h3>
+        <p class="for">You're a student (proof needed). Study smarter and build skills employers want.</p>
         <p class="price" data-price="student">₦10,000</p>
         <p class="per">per 3 months · <span data-month="student"></span></p>
         <ul><li>Live Saturday classes for study and side income skills</li><li>Recordings and practical tasks</li><li>Monthly AI update</li></ul>
@@ -332,40 +333,48 @@ CURRICULUM_HTML = """<div class="table-wrap mt2"><table class="curr">
 # ------------------------------------------------------------------ FREE CLASS
 def free_class():
     R = "../"
-    return head("Free live AI class, Sat 28 Nov | Chada Tech", "Free live class: use AI to reply customers, make a flyer and sell more. Saturday 28 November on Google Meet.", "free-class/", R) + '<body data-page="free-class">\n' + header(R) + f"""
+    return head("Free live AI class | Chada Tech", "Free live class: learn to use AI to reply customers, make a flyer and sell more. Live on Google Meet, follow on your phone.", "free-class/", R, og_title="Free live AI class | Chada Tech", og_desc="45 minutes, live on Google Meet. Learn 3 AI skills you can use the same day.") + '<body data-page="free-class">\n' + header(R) + f"""
 <main id="main">
-<section class="section bg-grey" style="padding-top:40px">
+<section class="phero dark">
+  <div class="mesh"></div><div class="gridlines"></div>
   <div class="wrap">
     <div class="grid grid-2" style="align-items:start;gap:40px">
       <div>
-        <span class="label">Free live class</span>
-        <h1>Free live class: use AI to reply customers, make a flyer and sell more.</h1>
-        <div class="details-card" style="background:#fff">
-          <dl>
-            <dt>Date</dt><dd data-c="freeClass.dateLabel">Saturday 28 November 2026</dd>
-            <dt>Time</dt><dd data-c="freeClass.timeLabel"></dd>
-            <dt>Where</dt><dd>Google Meet</dd>
-            <dt>Length</dt><dd><span data-c="freeClass.minutes">45</span> minutes</dd>
-            <dt>Price</dt><dd>Free</dd>
-          </dl>
+        <span class="pill-tag"><span class="dot"></span>Free · Live · 45 minutes</span>
+        <h1 style="font-size:clamp(2rem,7vw,3.2rem)">Your first AI class is free</h1>
+        <p class="sub">Learn to use AI to reply customers, make a sale flyer from a phone photo and sell more. Live on Google Meet, and you follow along on your phone.</p>
+        <div class="next-chip"><span class="ic" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#EAF1FC">&#128197;</span><span><small>Next free class</small><span data-fc-date>Date coming soon</span></span></div>
+        <div class="mini mt2" style="grid-template-columns:1fr">
+          <div><span><b>You'll leave with</b>Ready replies for your customers, a sale flyer from a phone photo, and answers to your questions.</span></div>
+          <div><span><b>Bring</b>Your phone, data and one product photo. A laptop is optional.</span></div>
         </div>
-        <p><strong>You'll leave with:</strong> ready replies for your customers, a sale flyer made from a phone photo, and answers to your questions.</p>
-        <p><strong>Bring:</strong> your phone, data and one product photo.</p>
       </div>
-      <form class="form-card" id="class-form" novalidate>
-        <h2 style="font-size:1.5rem">Register free</h2>
+      <form class="form-card" id="class-form" novalidate style="color:var(--ink)">
+        <h2 style="font-size:1.5rem">Save your free seat</h2>
+        <p class="small mt0" data-fc-note>We'll send the date, time and link to your WhatsApp.</p>
         <div class="form-alert" role="alert"></div>
         <div class="field"><label for="full_name">Full name</label><input id="full_name" name="full_name" type="text" autocomplete="name" maxlength="80" required><div class="err-msg">Please enter your name.</div></div>
         {PHONE_FIELD}
-        <div class="field"><label for="what_they_do">What do you sell or do?</label><input id="what_they_do" name="what_they_do" type="text" maxlength="120" placeholder="e.g. fashion, food, skincare, I'm a student" required><div class="err-msg">Tell us what you sell or do.</div></div>
+        <div class="field"><label for="what_they_do">What do you sell or do?</label><input id="what_they_do" name="what_they_do" type="text" maxlength="120" placeholder="e.g. fashion, food, skincare, I work in HR, I'm a student" required><div class="err-msg">Tell us what you sell or do.</div></div>
         <div class="field"><label for="email">Email <span class="opt">(optional, for the recording link)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="120"><div class="err-msg">That email doesn't look right.</div></div>
         <div class="field"><label for="heard_from">How did you hear about us? <span class="opt">(optional)</span></label>
-          <select id="heard_from" name="heard_from"><option value="">Choose one</option><option>Instagram</option><option>TikTok</option><option>WhatsApp status</option><option>Facebook</option><option>A friend</option><option>Other</option></select></div>
+          <select id="heard_from" name="heard_from"><option value="">Choose one</option><option>Instagram</option><option>TikTok</option><option>WhatsApp status</option><option>WhatsApp channel</option><option>Facebook</option><option>A friend</option><option>Other</option></select></div>
         {consent(R)}
         {HONEYPOT}
-        <button class="btn btn-block mt2" type="submit">Register for the free class</button>
-        <p class="small mt2 mb0">Free. No payment, no account.</p>
+        <button class="btn btn-block mt2" type="submit">Save my free seat</button>
+        <p class="small mt2 mb0">Free. No payment, no account needed.</p>
       </form>
+    </div>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">In 45 minutes</span><h2>What we'll do together</h2></div>
+    <div class="weeks">
+      <div class="week"><span class="wk">Part 1</span><h3>Your first great prompt</h3><p>The 5-part prompt that gets useful answers from any AI app.</p></div>
+      <div class="week"><span class="wk">Part 2</span><h3>Replies that sell</h3><p>Write your "How much?" and "Last price?" replies and save them as shortcuts.</p></div>
+      <div class="week"><span class="wk">Part 3</span><h3>Photo to flyer</h3><p>Turn one product photo into a sale flyer, live.</p></div>
+      <div class="week"><span class="wk">Part 4</span><h3>Your questions</h3><p>Bring anything you want to do with AI. We'll answer live.</p></div>
     </div>
   </div>
 </section>
@@ -376,37 +385,43 @@ def thanks_class():
     R = "../../"
     return head("You're in! | Chada Tech", "You're registered for the free Chada Tech class.", "thanks/class/", R, noindex=True) + '<body data-page="thanks-class">\n' + header(R) + f"""
 <main id="main">
-<section class="section">
+<section class="section bg-soft">
   <div class="wrap narrow center">
     <div class="tick">{CHECK_SVG}</div>
-    <h1>You're in!</h1>
-    <p class="lead"><span data-c="freeClass.dateLabel">Saturday 28 November 2026</span>, <span data-c="freeClass.timeLabel"></span>, on Google Meet.</p>
+    <h1 style="font-size:clamp(2rem,7vw,3rem)">Your seat is saved!</h1>
+    <p class="lead" data-fc-thanks>We'll send you the date, time and Google Meet link on WhatsApp.</p>
     <div class="btns" style="justify-content:center">
-      <a class="btn" href="#" data-c-href="whatsappCommunityLink" target="_blank" rel="noopener" id="wa-community">Join the WhatsApp community</a>
-      <a class="btn btn-ghost" href="#" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a>
-      <button class="btn btn-ghost" type="button" id="ics">Download calendar file (.ics)</button>
+      <a class="btn" href="#" data-c-href="whatsappCommunityLink" target="_blank" rel="noopener" id="wa-community">Follow our WhatsApp channel</a>
+      <a class="btn btn-ghost hidden" href="#" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a>
+      <button class="btn btn-ghost hidden" type="button" id="ics">Download calendar file (.ics)</button>
     </div>
-    <div class="details-card" style="text-align:left">
-      <p id="meet-line" class="mb0">We'll send the class link in the WhatsApp community and to your WhatsApp on the day.</p>
+    <div class="details-card" style="text-align:left;background:#fff">
+      <p id="meet-line" class="mb0">We'll send the class link to your WhatsApp on the day, and post reminders on our WhatsApp channel.</p>
     </div>
     <p class="notice" data-if-set="businessWhatsapp">Save our number <strong data-c="businessWhatsapp"></strong> so you don't miss the link.</p>
-    <p class="mt2"><strong>While you wait:</strong> <a href="{R}account/">create your free account</a> and get <em>The 15-Minute AI Starter</em> ebook.</p>
+    <div class="cta-card" style="text-align:left">
+      <h3>While you wait: get a free ebook</h3>
+      <p style="color:#D6E2F5">Create a free account and download <em>The 15-Minute AI Starter</em>: 15 prompts that save about an hour a day.</p>
+      <div class="btns"><button class="btn btn-white" type="button" data-open-signup>Get the free ebook</button></div>
+    </div>
   </div>
 </section>
 </main>
 """ + footer(R, bar=False, extra_js=f'<script src="{R}assets/js/pages.js?v={VER}"></script>')
 
-# ------------------------------------------------------------------ INNER CIRCLE
 def inner_circle():
     R = "../"
-    return head("The Inner Circle | Chada Tech", "The Inner Circle: one useful AI skill every Saturday, live. Business track open now; founding cohort starts 5 December.", "inner-circle/", R, og_title="The Inner Circle: one useful AI skill every Saturday, live", og_desc="Live classes every Saturday on Google Meet. Founding cohort starts Sat 5 Dec.") + '<body class="has-bar" data-page="inner-circle">\n' + header(R) + f"""
+    return head("Live AI classes: the Inner Circle | Chada Tech", "Live AI training every Saturday on Google Meet. Pick your path: business, professional or student. Recordings, tasks, a members' group and every ebook free.", "inner-circle/", R, og_title="Live AI classes every Saturday | Chada Tech Inner Circle", og_desc="Practical AI training on Google Meet. Recordings, tasks and every Chada Tech ebook free.") + '<body class="has-bar" data-page="inner-circle">\n' + header(R) + f"""
 <main id="main">
-<section class="hero bg-navy">
-  <img class="wm" src="{R}assets/img/chada-tech-icon-white.svg" alt="" aria-hidden="true">
-  <div class="wrap" style="position:relative">
-    <span class="label">The Inner Circle</span>
-    <h1>The Inner Circle: one useful AI skill <span class="hl">every Saturday</span>, live.</h1>
-    <p class="sub">Paid once every 3 months. Founding cohort starts <span data-c="cohortStartLabel">Saturday 5 December 2026</span>.</p>
+<section class="phero dark">
+  <div class="mesh"></div><div class="gridlines"></div>
+  <div class="wrap">
+    <span class="pill-tag"><span class="dot"></span>The Inner Circle · live AI classes</span>
+    <h1 style="font-size:clamp(2.1rem,7.5vw,3.6rem);max-width:820px">One useful AI skill <span class="hl" style="background:linear-gradient(90deg,#8FB0E3,#c9dbf7);-webkit-background-clip:text;background-clip:text;color:transparent">every Saturday</span>, taught live.</h1>
+    <p class="sub">Pick your path, join live on Google Meet, and leave every class with something working on your phone. Paid once every 3 months.</p>
+    <div class="trust-row">
+      <span><b style="color:#fff">50-minute</b>&nbsp;live classes</span><span><b style="color:#fff">Recordings</b>&nbsp;+ handouts</span><span><b style="color:#fff">Members'</b>&nbsp;WhatsApp group</span><span><b style="color:#fff">30 ebooks</b>&nbsp;included</span>
+    </div>
     <span class="places hidden" data-places></span>
     {TRACKS_HTML(R)}
   </div>
@@ -414,43 +429,44 @@ def inner_circle():
 
 <section class="section">
   <div class="wrap">
-    <span class="label">What Business members get</span>
-    <h2>Every week, something that works on your phone.</h2>
-    <p class="lead">Plus a monthly AI update on new free tools worth knowing.</p>
-    <div class="grid grid-3 mt2">
-      <div class="card"><h3>Live class every Saturday</h3><p>50 minutes on Google Meet, with live screen share.</p></div>
-      <div class="card"><h3>The recording</h3><p>Watch again any time, or catch up if you miss a class.</p></div>
-      <div class="card"><h3>A short handout</h3><p>The steps from each class, written down.</p></div>
-      <div class="card"><h3>One practical task</h3><p>Posted in the members' WhatsApp group after every class.</p></div>
-      <div class="card"><h3>WhatsApp on autopilot</h3><p>Your replies, greeting and away messages set up with you in Week 1.</p></div>
-      <div class="card"><h3>Every ebook free</h3><p>All 30 Chada Tech ebooks, including new ones as they come out. Worth over ₦130,000.</p></div>
+    <div class="sec-head"><span class="eyebrow">What members get</span><h2>Everything you need to actually use AI</h2></div>
+    <div class="skills">
+      <div class="skill"><h3>Live class every Saturday</h3><p>50 minutes on Google Meet, with live screen share. Ask questions as we go.</p></div>
+      <div class="skill"><h3>Recordings and handouts</h3><p>Rewatch any class, and keep the steps written down.</p></div>
+      <div class="skill"><h3>A practical task</h3><p>One short task after each class, so the skill sticks and starts paying off.</p></div>
+      <div class="skill"><h3>Members' WhatsApp group</h3><p>Ask questions between classes and see what others are building.</p></div>
+      <div class="skill"><h3>Every ebook free</h3><p>All 30 Chada Tech ebooks, including new ones as they come out. Worth over ₦130,000.</p></div>
+      <div class="skill"><h3>Monthly AI update</h3><p>New free tools worth knowing, explained simply, once a month.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section bg-grey">
+<section class="section bg-soft">
   <div class="wrap">
-    <span class="label">Curriculum</span>
-    <h2>The 4-week starter course</h2>
-    {CURRICULUM_HTML}
+    <div class="sec-head"><span class="eyebrow">Starter course</span><h2>Your first 4 weeks</h2><p>New members start here, then a new practical topic every Saturday.</p></div>
+    <div class="weeks">
+      <div class="week"><span class="wk">Week 1</span><h3>Put your WhatsApp on autopilot</h3><p>Quick replies, greeting and away messages, a catalogue and an order link.</p></div>
+      <div class="week"><span class="wk">Week 2</span><h3>Turn posts into orders</h3><p>Captions that sell, a week of posts scheduled, and comments moved into DMs.</p></div>
+      <div class="week"><span class="wk">Week 3</span><h3>Get paid and track orders</h3><p>Payment links, a payment message and a simple sales record done with AI.</p></div>
+      <div class="week"><span class="wk">Week 4</span><h3>Photos, flyers and pricing</h3><p>Clean product photos, 3 flyers and prices that leave you real profit.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap narrow">
-    <span class="label">Founding offer</span>
-    <h2>The first <span data-c="foundingPlaces">10</span> Business members keep today's price.</h2>
-    <p>Join as one of the first <span data-c="foundingPlaces">10</span> Business members and you keep today's price at every renewal, plus a "Founding Member" badge.</p>
+    <div class="sec-head"><span class="eyebrow">Founding offer</span><h2>The first <span data-c="foundingPlaces">10</span> Business members keep today's price</h2><p>Join as one of the first <span data-c="foundingPlaces">10</span> Business members and keep this price at every renewal, plus a Founding Member badge.</p></div>
     <span class="places on-white hidden" data-places></span>
-    <h2 class="mt2" style="font-size:1.5rem">Refund</h2>
+    <h3 class="mt2">Refund</h3>
     <p>Full refund if you ask within <span data-c="refundDays">7</span> days of your first class. <a href="{R}refund/">Read the refund policy</a>.</p>
-    <h2 class="mt2" style="font-size:1.5rem">Questions</h2>
+    <h3 class="mt2">Questions</h3>
     <details><summary>How do I pay?</summary><p>Through our official Paystack page: card, bank transfer or USSD. Never into a personal account.</p></details>
     <details><summary>How long is membership?</summary><p>3 months per payment.</p></details>
+    <details><summary>When can I start?</summary><p>Any Saturday. New members start with the 4-week starter course.</p></details>
     <details><summary>What do I need?</summary><p>A phone and data. A laptop is optional.</p></details>
     <details><summary>What if I miss a class?</summary><p>Watch the recording and ask questions in the members' group.</p></details>
     <details><summary>I'm new to AI. Is that okay?</summary><p>Yes. We start from zero.</p></details>
-    <div class="btns"><a class="btn" href="{R}join/?track=business">Join the Business track</a><a class="btn btn-ghost" href="{R}free-class/">Try the free class first</a></div>
+    <div class="btns"><a class="btn" href="{R}join/?track=business">Join the Business path</a><a class="btn btn-ghost" href="{R}free-class/">Try a free class first</a></div>
   </div>
 </section>
 </main>
@@ -857,7 +873,8 @@ def notfound():
 """ + footer(R, bar=False)
 
 if __name__ == "__main__":
-    page("index.html", home())
+    from home_v4 import home_v4
+    page("index.html", home_v4(head, header, footer, TRACKS_HTML, "", VER))
     page("free-class/index.html", free_class())
     page("thanks/class/index.html", thanks_class())
     page("inner-circle/index.html", inner_circle())

@@ -14,7 +14,7 @@
     var key = b.getAttribute("data-track-btn"), t = C.tracks[key];
     var badge = document.querySelector('[data-track-badge="' + key + '"]');
     if (t.status === "open") {
-      b.textContent = "Join the " + t.name + " track";
+      b.textContent = "Join the " + t.name + " path";
       b.removeAttribute("style"); b.className = "btn";
       if (badge) { badge.textContent = key === "business" ? "Open: founding cohort" : "Open"; badge.className = "badge open"; }
     } else {
@@ -22,6 +22,13 @@
       if (badge) { badge.textContent = "Waitlist"; badge.className = "badge"; }
     }
   });
+
+  /* ---- free class: dated vs "next class" mode ---- */
+  var fc = C.freeClass || {};
+  var dated = !!(fc.dateLabel && fc.startISO && new Date(fc.startISO).getTime() + (fc.minutes || 45) * 60000 > Date.now());
+  document.querySelectorAll("[data-fc-date]").forEach(function (el) { el.textContent = dated ? fc.dateLabel + " \u00b7 " + fc.timeLabel : "Date coming soon"; });
+  document.querySelectorAll("[data-fc-note]").forEach(function (el) { el.textContent = dated ? fc.dateLabel + ", " + fc.timeLabel + ", on Google Meet." : "We'll send you the date, time and link on WhatsApp."; });
+  document.querySelectorAll("[data-fc-thanks]").forEach(function (el) { el.textContent = dated ? "See you " + fc.dateLabel + ", " + fc.timeLabel + ", on Google Meet." : "We'll send you the date, time and Google Meet link on WhatsApp."; });
 
   /* ---- testimonials (hidden until real ones exist) ---- */
   if (page === "home" && C.testimonials && C.testimonials.length) {
@@ -37,7 +44,7 @@
     CT.setupForm(document.getElementById("class-form"), {
       onSubmit: function (d) {
         return CT.insert("class_registrations", {
-          class_code: C.freeClass.code,
+          class_code: dated ? C.freeClass.code : "free-next",
           full_name: d.full_name, whatsapp: d.whatsapp,
           what_they_do: d.what_they_do || null, email: d.email || null, heard_from: d.heard_from || null,
           consent_privacy: true, consent_updates: d.consent_updates === "on",
@@ -52,8 +59,9 @@
   }
 
   /* ---- thanks: class (calendar + meet link) ---- */
-  if (page === "thanks-class") {
-    var fc = C.freeClass, start = new Date(fc.startISO), end = new Date(start.getTime() + fc.minutes * 60000);
+  if (page === "thanks-class" && dated) {
+    document.getElementById("gcal").classList.remove("hidden"); document.getElementById("ics").classList.remove("hidden");
+    var start = new Date(fc.startISO), end = new Date(start.getTime() + fc.minutes * 60000);
     var title = "Chada Tech free AI class";
     var details = "Free live class on Google Meet. Bring your phone, data and one product photo." + (fc.showMeetLinkOnThanksPage && fc.meetLink ? " Link: " + fc.meetLink : " We'll send the link on WhatsApp on the day.");
     function z(d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
@@ -72,8 +80,8 @@
     if (fc.showMeetLinkOnThanksPage && fc.meetLink) {
       document.getElementById("meet-line").innerHTML = 'Class link: <a href="' + esc(fc.meetLink) + '" target="_blank" rel="noopener">' + esc(fc.meetLink) + "</a>";
     }
-    if (!C.whatsappCommunityLink) document.getElementById("wa-community").classList.add("hidden");
   }
+  if (page === "thanks-class" && !C.whatsappCommunityLink) document.getElementById("wa-community").classList.add("hidden");
 
   /* ---- join flow ---- */
   if (page === "join") {
@@ -82,7 +90,7 @@
     var t = C.tracks[key], open = t.status === "open";
     document.getElementById("join-title").textContent = open ? "Join the " + t.name + " track" : "Join the " + t.name + " waitlist";
     document.getElementById("join-sub").textContent = open
-      ? CT.naira(t.price) + " per 3 months. Live class every Saturday" + (key === "business" ? ", starting " + C.cohortStartLabel + "." : ".")
+      ? CT.naira(t.price) + " per 3 months. A live class every Saturday" + (C.cohortStartLabel ? ", starting " + C.cohortStartLabel + "." : ". Start any week.")
       : "This track opens soon. Join the waitlist and we'll message you on WhatsApp when it opens. No payment now.";
     document.getElementById("join-btn").textContent = open ? "Continue to payment" : "Join the waitlist";
     document.getElementById("join-note").textContent = open

@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://chadatech.com"
 if "--url" in sys.argv:
     SITE_URL = sys.argv[sys.argv.index("--url") + 1].rstrip("/")
-VER = "5"
+VER = "6"
 
 OG_TITLE = "Chada Tech: start with what you need, grow into AI"
 OG_DESC = "AI for people new to AI. We solve your most urgent need with AI first, then grow your skills step by step. Free class to start."
@@ -56,6 +56,7 @@ def header(R):
     <a class="logo" href="{R or './'}" aria-label="Chada Tech home"><img src="{R}assets/img/chada-tech-logo-horizontal-navy.svg" alt="Chada Tech" width="145" height="40"></a>
     <nav class="nav" aria-label="Main">
       <a href="{R}about/">Our approach</a>
+      <a href="{R}audit/">Free AI audit</a>
       <a href="{R}inner-circle/">Classes</a>
       <a href="{R}store/">Ebooks</a>
       <a href="{R}free-class/">Free class</a>
@@ -66,6 +67,7 @@ def header(R):
   </div>
   <div class="mobile-nav">
     <a href="{R}about/">Our approach</a>
+    <a href="{R}audit/">Free AI audit for your business</a>
     <a href="{R}inner-circle/">Classes (Inner Circle)</a>
     <a href="{R}store/">Ebooks</a>
     <a href="{R}free-class/">Free class</a>
@@ -90,6 +92,7 @@ def footer(R, bar=True, extra_js=""):
         <h4>Learn AI</h4>
         <ul>
           <li><a href="{R}about/">Our approach</a></li>
+          <li><a href="{R}audit/">Free AI audit</a></li>
           <li><a href="{R}free-class/">Free class</a></li>
           <li><a href="{R}store/">Ebooks</a></li>
           <li><a href="{R}account/">My library</a></li>
@@ -689,7 +692,7 @@ def privacy():
   <div class="wrap narrow prose">
     <span class="label">Privacy notice</span>
     <h1>How we use your details</h1>
-    <p class="small">Last updated 25 November 2026. This notice follows the Nigeria Data Protection Act 2023 (NDPA), and the EU GDPR where it applies to you.</p>
+    <p class="small">Last updated 9 December 2026. This notice follows the Nigeria Data Protection Act 2023 (NDPA), and the EU GDPR where it applies to you.</p>
     <h2>1. Who we are</h2>
     <p>Chada Tech (the Chada Tech Community, part of Chada Digital), Nigeria.<span data-if-set="contactEmail"> Contact: <a href="#" data-c-href="contactEmail"><span data-c="contactEmail"></span></a>.</span></p>
     <h2>2. What we collect</h2>
@@ -699,17 +702,20 @@ def privacy():
       <li>For the Student track: a proof of studentship (student ID or admission letter).</li>
       <li>For your Chada Tech account: your name, WhatsApp number, email, a securely stored password, and the ebooks you buy or ask to be told about.</li>
       <li>For ebook purchases: the amount, date and Paystack reference. Paystack handles your card or bank details; we never see them.</li>
+      <li>For the free AI audit: your business details, how you work, the problems you describe, your name, email and (optionally) WhatsApp number, and the PDF report we prepare for you.</li>
     </ul>
     <h2>3. Why we use it (and our legal basis)</h2>
     <ul>
       <li>To register you for a class, process your payment and add you to classes and groups (to carry out what you asked for, and your consent).</li>
+      <li>To prepare your AI audit report and email it to you (to carry out what you asked for, and your consent). An AI service may help write the report from your answers.</li>
       <li>To send free AI tips and class updates on WhatsApp, <strong>only if you ticked the box</strong> to agree. Reply STOP any time to stop them.</li>
     </ul>
     <h2>4. Who processes it for us</h2>
-    <p>Supabase (our database), Paystack (payments) and our website host. They process data only on our instructions. Some of these providers may store data outside Nigeria, with safeguards required by law. <strong>We never sell your data.</strong></p>
+    <p>Supabase (our database), Paystack (payments), our email delivery provider, an AI provider that helps write audit reports (such as Google Gemini), and our website host. They process data only on our instructions. Some of these providers may store data outside Nigeria, with safeguards required by law. <strong>We never sell your data.</strong></p>
     <h2>5. How long we keep it</h2>
     <ul>
       <li>Free class sign-ups: 12 months.</li>
+      <li>AI audit answers and reports: 12 months, unless you ask us to delete them sooner.</li>
       <li>Your account and library: until you ask us to delete your account. Purchase records are kept as long as the law requires for financial records.</li>
       <li>Member and payment records: <span data-c="memberRecordsRetention">as long as the law requires</span>.</li>
       <li>Student proofs: deleted 30 days after we check them.</li>
@@ -846,7 +852,22 @@ def admin():
         <button data-at="purchases">Purchases <span class="pill" id="n-purchases">0</span></button>
         <button data-at="products">Store <span class="pill" id="n-products">0</span></button>
         <button data-at="book_interest">Notify me <span class="pill" id="n-book_interest">0</span></button>
+        <button data-at="audits">AI audits <span class="pill" id="n-audits">0</span></button>
       </div>
+      <details class="audit-settings hidden" id="audit-settings">
+        <summary>Audit settings (email and AI keys)</summary>
+        <div style="padding-bottom:18px">
+          <p class="small">Audits are processed every 10 minutes, once they are older than the waiting time. Without an email key, reports are made and kept here (status "ready") but not emailed. Keys are stored privately and only shown masked.</p>
+          <div class="grid grid-2" style="gap:0 16px">
+            <div class="field"><label for="s_resend_api_key">Resend API key <span class="opt" data-st="resend_api_key">not set</span></label><input id="s_resend_api_key" data-set="resend_api_key" type="password" autocomplete="off" placeholder="re_..."></div>
+            <div class="field"><label for="s_gemini_api_key">Gemini API key <span class="opt" data-st="gemini_api_key">not set</span></label><input id="s_gemini_api_key" data-set="gemini_api_key" type="password" autocomplete="off" placeholder="AIza..."></div>
+            <div class="field"><label for="s_email_from">Send emails from <span class="opt" data-st="email_from"></span></label><input id="s_email_from" data-set="email_from" placeholder="Chada Tech &lt;audit@chadatech.com&gt;"></div>
+            <div class="field"><label for="s_reply_to">Replies go to <span class="opt" data-st="reply_to">not set</span></label><input id="s_reply_to" data-set="reply_to" type="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="s_audit_delay_minutes">Wait before auditing (minutes) <span class="opt" data-st="audit_delay_minutes"></span></label><input id="s_audit_delay_minutes" data-set="audit_delay_minutes" type="number" min="0" max="1440"></div>
+          </div>
+          <button class="btn btn-sm" id="save-settings" type="button">Save settings</button>
+        </div>
+      </details>
       <div class="admin-bar">
         <input type="text" id="search" placeholder="Search name, number, business…">
         <select id="filter" style="max-width:220px;min-height:44px;padding:8px 12px"></select>
@@ -883,6 +904,10 @@ if __name__ == "__main__":
     from home_v5 import home_v5, about_page
     page("index.html", home_v5(head, header, footer, TRACKS_HTML, "", VER))
     page("about/index.html", about_page(head, header, footer, "../", VER))
+    from audit_page import audit_pages
+    _a, _t = audit_pages(head, header, footer, consent, HONEYPOT, PHONE_FIELD, VER, CHECK_SVG)
+    page("audit/index.html", _a)
+    page("thanks/audit/index.html", _t)
     page("free-class/index.html", free_class())
     page("thanks/class/index.html", thanks_class())
     page("inner-circle/index.html", inner_circle())

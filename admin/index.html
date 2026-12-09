@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=5">
+<link rel="stylesheet" href="../assets/css/style.css?v=6">
 </head>
 <body data-page="admin" class="admin">
 
@@ -52,7 +52,22 @@
         <button data-at="purchases">Purchases <span class="pill" id="n-purchases">0</span></button>
         <button data-at="products">Store <span class="pill" id="n-products">0</span></button>
         <button data-at="book_interest">Notify me <span class="pill" id="n-book_interest">0</span></button>
+        <button data-at="audits">AI audits <span class="pill" id="n-audits">0</span></button>
       </div>
+      <details class="audit-settings hidden" id="audit-settings">
+        <summary>Audit settings (email and AI keys)</summary>
+        <div style="padding-bottom:18px">
+          <p class="small">Audits are processed every 10 minutes, once they are older than the waiting time. Without an email key, reports are made and kept here (status "ready") but not emailed. Keys are stored privately and only shown masked.</p>
+          <div class="grid grid-2" style="gap:0 16px">
+            <div class="field"><label for="s_resend_api_key">Resend API key <span class="opt" data-st="resend_api_key">not set</span></label><input id="s_resend_api_key" data-set="resend_api_key" type="password" autocomplete="off" placeholder="re_..."></div>
+            <div class="field"><label for="s_gemini_api_key">Gemini API key <span class="opt" data-st="gemini_api_key">not set</span></label><input id="s_gemini_api_key" data-set="gemini_api_key" type="password" autocomplete="off" placeholder="AIza..."></div>
+            <div class="field"><label for="s_email_from">Send emails from <span class="opt" data-st="email_from"></span></label><input id="s_email_from" data-set="email_from" placeholder="Chada Tech &lt;audit@chadatech.com&gt;"></div>
+            <div class="field"><label for="s_reply_to">Replies go to <span class="opt" data-st="reply_to">not set</span></label><input id="s_reply_to" data-set="reply_to" type="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="s_audit_delay_minutes">Wait before auditing (minutes) <span class="opt" data-st="audit_delay_minutes"></span></label><input id="s_audit_delay_minutes" data-set="audit_delay_minutes" type="number" min="0" max="1440"></div>
+          </div>
+          <button class="btn btn-sm" id="save-settings" type="button">Save settings</button>
+        </div>
+      </details>
       <div class="admin-bar">
         <input type="text" id="search" placeholder="Search name, number, business…">
         <select id="filter" style="max-width:220px;min-height:44px;padding:8px 12px"></select>
@@ -68,8 +83,8 @@
     </div>
   </div>
 </main>
-<script src="../assets/js/config.js?v=5"></script>
-<script src="../assets/js/app.js?v=5"></script>
+<script src="../assets/js/config.js?v=6"></script>
+<script src="../assets/js/app.js?v=6"></script>
 <script src="../assets/js/vendor/supabase.js"></script>
-<script src="../assets/js/admin.js?v=5"></script>
+<script src="../assets/js/admin.js?v=6"></script>
 </body></html>

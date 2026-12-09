@@ -16,14 +16,15 @@
     profiles: ["created_at", "full_name", "whatsapp", "email", "need", "consent_updates", "source"],
     purchases: ["created_at", "product_slug", "amount_kobo", "reference", "status", "user_id"],
     products: ["slug", "title", "collection", "price_kobo", "wave", "status", "file_path"],
-    book_interest: ["created_at", "product_slug", "user_id"]
+    book_interest: ["created_at", "product_slug", "user_id"],
+    audits: ["created_at", "status", "business_name", "full_name", "email", "whatsapp", "industry", "goal", "problems", "used_ai", "sent_at", "error", "consent_updates", "source"]
   };
   var ORDER = { products: ["collection", true] };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function alertMsg(msg, ok) { var a = $("dash-alert"); a.className = "form-alert " + (msg ? (ok ? "success" : "error") : ""); a.textContent = msg || ""; }
   function fmt(k, v) {
     if (v == null) return "";
-    if (k === "created_at" || k === "paid_at") return new Date(v).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" });
+    if (k === "created_at" || k === "paid_at" || k === "sent_at") return new Date(v).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" });
     if (typeof v === "boolean") return v ? "Yes" : "";
     return v;
   }
@@ -46,7 +47,7 @@
   function start(s) {
     $("signin").classList.add("hidden"); $("dash").classList.remove("hidden");
     $("who").textContent = s.user.email;
-    loadAll();
+    loadAll(); loadSettings();
   }
   function loadAll(msg) {
     alertMsg(typeof msg === "string" ? msg : "", true);
@@ -74,8 +75,8 @@
     } else if (table === "products") {
       ["live", "coming_soon", "hidden"].forEach(function (s) { opts.push(["status:" + s, "Status: " + s]); });
       ["sell", "run", "prompt", "career", "earn", "bundle", "free"].forEach(function (s) { opts.push(["collection:" + s, "Collection: " + s]); });
-    } else if (table === "reply_kit_leads") {
-      ["friendly", "professional", "casual"].forEach(function (s) { opts.push(["tone:" + s, "Tone: " + s]); });
+    } else if (table === "audits") {
+      ["pending", "processing", "ready", "sent", "failed"].forEach(function (s) { opts.push(["status:" + s, "Status: " + s]); });
     } else if (table === "purchases" || table === "book_interest") {
       var sl = {}; (data[table] || []).forEach(function (r) { sl[r.product_slug] = 1; });
       Object.keys(sl).sort().forEach(function (x) { opts.push(["product_slug:" + x, x]); });
@@ -96,8 +97,9 @@
   function draw() {
     setFilter();
     rows = visible();
-    var cols = COLS[table], isM = table === "memberships", isP = table === "products";
-    var h = "<thead><tr>" + (isM || isP ? "<th>Action</th>" : "") + cols.map(function (c) { return "<th>" + esc(c.replace(/_/g, " ")) + "</th>"; }).join("") + "</tr></thead><tbody>";
+    var cols = COLS[table], isM = table === "memberships", isP = table === "products", isA = table === "audits";
+    $("audit-settings").classList.toggle("hidden", !isA);
+    var h = "<thead><tr>" + (isM || isP || isA ? "<th>Action</th>" : "") + cols.map(function (c) { return "<th>" + esc(c.replace(/_/g, " ")) + "</th>"; }).join("") + "</tr></thead><tbody>";
     rows.forEach(function (r) {
       h += "<tr>";
       if (isM) {
@@ -110,8 +112,14 @@
           ["coming_soon", "live", "hidden"].map(function (s) { return "<option" + (s === r.status ? " selected" : "") + ">" + s + "</option>"; }).join("") +
           '</select> ' + (r.is_bundle ? "" : '<button class="copy-btn" style="margin:0" data-upload="' + esc(r.slug) + '">' + (r.file_path ? "Replace PDF" : "Upload PDF") + "</button>") + "</td>";
       }
+      if (isA) {
+        h += '<td style="white-space:nowrap">' + (r.pdf_path ? '<button class="copy-btn" style="margin:0" data-pdf="' + esc(r.pdf_path) + '">PDF</button> ' : "") +
+          '<button class="copy-btn" style="margin:0" data-arun="' + r.id + '">' + (r.pdf_path ? "Redo" : "Audit now") + '</button> ' +
+          '<button class="copy-btn" style="margin:0" data-asend="' + r.id + '">' + (r.sent_at ? "Resend" : "Audit + email") + "</button></td>";
+      }
       cols.forEach(function (c) {
         var v = fmt(c, r[c]);
+        if (c === "problems" && r.problems) v = r.problems.length > 140 ? r.problems.slice(0, 140) + "\u2026" : r.problems;
         if (c === "amount_kobo" || c === "price_kobo") v = "\u20a6" + (Number(r[c]) / 100).toLocaleString("en-NG");
         if (c === "status") v = '<span class="pill ' + esc(r.status) + '">' + esc(r.status) + "</span>";
         else if (c === "whatsapp" && r.whatsapp) v = '<a href="https://wa.me/' + esc(String(r.whatsapp).replace("+", "")) + '" target="_blank" rel="noopener">' + esc(r.whatsapp) + "</a>";
@@ -193,6 +201,48 @@
       if (r.error) return alertMsg("Update failed: " + r.error.message);
       loadAll(slug + " is now " + s.value + ".");
     });
+  });
+
+  /* ---- AI audits ---- */
+  function runAudit(id, action, btn) {
+    btn.disabled = true; btn.textContent = "Working\u2026";
+    alertMsg("Auditing\u2026 this can take up to a minute.", true);
+    sb.auth.getSession().then(function (r) {
+      return fetch(C.supabaseUrl.replace(/\/$/, "") + "/functions/v1/run-audits", {
+        method: "POST", headers: { "Content-Type": "application/json", apikey: C.supabaseAnonKey, Authorization: "Bearer " + r.data.session.access_token },
+        body: JSON.stringify({ action: action, id: id })
+      });
+    }).then(function (res) { return res.json(); }).then(function (j) {
+      if (j.error) return loadAll(), alertMsg("Audit failed: " + j.error);
+      loadAll(j.status === "sent" ? "Audit done and emailed." : "Audit done. Report is ready (tap PDF)." + (action === "send" ? " It wasn't emailed: add a Resend key in Audit settings." : ""));
+    }).catch(function (e) { alertMsg("Audit failed: " + e.message); loadAll(); });
+  }
+  document.addEventListener("click", function (e) {
+    var p = e.target.closest("[data-pdf]");
+    if (p) sb.storage.from("audit-reports").createSignedUrl(p.getAttribute("data-pdf"), 300).then(function (r) {
+      if (r.error) alertMsg("Could not open PDF: " + r.error.message); else window.open(r.data.signedUrl, "_blank", "noopener");
+    });
+    var a = e.target.closest("[data-arun]"); if (a) runAudit(a.getAttribute("data-arun"), "run", a);
+    var s = e.target.closest("[data-asend]");
+    if (s) { var row = data.audits.find(function (x) { return x.id === s.getAttribute("data-asend"); });
+      if (confirm("Audit and email the report to " + row.email + "?")) runAudit(row.id, "send", s); }
+  });
+  function loadSettings() {
+    sb.rpc("settings_status").then(function (r) {
+      if (r.error) return;
+      (r.data || []).forEach(function (x) {
+        var st = document.querySelector('[data-st="' + x.key + '"]'); if (st) st.textContent = "(" + x.preview + ")";
+      });
+    });
+  }
+  $("save-settings").addEventListener("click", function () {
+    var jobs = [];
+    document.querySelectorAll("[data-set]").forEach(function (i) {
+      var v = i.value.trim(); if (!v) return;
+      jobs.push(sb.rpc("set_setting", { p_key: i.getAttribute("data-set"), p_value: v }).then(function (r) { if (r.error) throw r.error; i.value = ""; }));
+    });
+    if (!jobs.length) return alertMsg("Type a value in at least one box first.");
+    Promise.all(jobs).then(function () { alertMsg("Settings saved.", true); loadSettings(); }).catch(function (e) { alertMsg("Could not save: " + e.message); });
   });
 
   function csvCell(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }

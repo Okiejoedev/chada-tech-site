@@ -51,7 +51,7 @@ def home_v5(head, header, footer, TRACKS_HTML, R, VER):
       <h1>Start with what you need. <span class="hl">Grow into AI.</span></h1>
       <p class="sub">We begin with the one problem costing you time or money today, set up an AI solution for it with you, then grow your AI knowledge step by step until you can solve the next one yourself.</p>
       <div class="btns">
-        <a class="btn btn-glow" href="#needs">Tell us what you need</a>
+        <a class="btn btn-glow" href="audit/">Get a free AI audit</a>
         <a class="btn btn-line" href="free-class/">Start with a free class</a>
       </div>
       <div class="trust-row">
@@ -82,7 +82,7 @@ def home_v5(head, header, footer, TRACKS_HTML, R, VER):
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Our approach</span><h2>Your need first. Then the knowledge.</h2><p>Most AI training starts with theory. We start with your problem, because a real result in week one is what keeps you learning.</p></div>
     <div class="approach">
-      <div class="ap"><span class="apn">1</span><div class="apic">{ic("target")}</div><h3>Find your need</h3><p>We ask what's slowing you down right now: customers, content, money, admin, your career or your studies.</p></div>
+      <div class="ap"><span class="apn">1</span><div class="apic">{ic("target")}</div><h3>Find your need</h3><p>We ask what's slowing you down right now. Running a business? Our free AI audit checks where AI can help it most.</p></div>
       <div class="ap"><span class="apn">2</span><div class="apic">{ic("wrench")}</div><h3>Tailor the solution</h3><p>We set up an AI solution for that one need, with you, on your phone. You leave with it working.</p></div>
       <div class="ap"><span class="apn">3</span><div class="apic">{ic("growth")}</div><h3>Grow your AI knowledge</h3><p>Step by step, we widen what you know: prompting, the main tools, checking answers, automating. Then your next need.</p></div>
     </div>
@@ -95,6 +95,15 @@ def home_v5(head, header, footer, TRACKS_HTML, R, VER):
     <div class="needs">{needs}</div>
   </div>
 </section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="audit-band">
+      <div><span class="eyebrow" style="color:#8FB0E3">Free AI audit</span><h2>Not sure where AI fits in your business?</h2><p>Tell us how your business runs and the problems you're facing. We audit it and email you a free PDF report: where AI helps most, what to fix first, and a 30-day plan.</p></div>
+      <div class="btns"><a class="btn btn-white" href="audit/">Get my free AI audit</a></div>
+    </div>
+  </div>
+</section>
+
 
 <section class="section dark">
   <div class="mesh"></div>
@@ -176,7 +185,7 @@ def home_v5(head, header, footer, TRACKS_HTML, R, VER):
       <div style="position:relative">
         <h2>Tell us your need. Your first class is free.</h2>
         <p>45 minutes, live, on your phone. See an AI solution set up for a real need, and ask your own questions.</p>
-        <div class="btns"><a class="btn btn-glow" href="free-class/">Register for the free class</a><a class="btn btn-line" href="about/">Read our approach</a></div>
+        <div class="btns"><a class="btn btn-glow" href="free-class/">Register for the free class</a><a class="btn btn-line" href="audit/">Get a free AI audit</a></div>
       </div>
     </div>
   </div>
@@ -213,7 +222,7 @@ def about_page(head, header, footer, R, VER):
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">How we work</span><h2>Need. Solution. Knowledge. Repeat.</h2></div>
     <div class="approach">
-      <div class="ap"><span class="apn">1</span><div class="apic">{ic("target")}</div><h3>Find your need</h3><p>Every learner starts by telling us what's costing them time or money right now.</p></div>
+      <div class="ap"><span class="apn">1</span><div class="apic">{ic("target")}</div><h3>Find your need</h3><p>Every learner starts by telling us what's costing them time or money right now. For businesses, our free AI audit maps where AI can help most.</p></div>
       <div class="ap"><span class="apn">2</span><div class="apic">{ic("wrench")}</div><h3>Tailor the solution</h3><p>We set up an AI solution for that need, with free tools, on the learner's own phone.</p></div>
       <div class="ap"><span class="apn">3</span><div class="apic">{ic("growth")}</div><h3>Scale the knowledge</h3><p>We teach the general AI skills behind the solution, so the learner can handle the next need alone.</p></div>
     </div>
@@ -241,6 +250,15 @@ def about_page(head, header, footer, R, VER):
       <div>{ic("shield")}<span><b>Honest about AI</b>We teach where AI is wrong too, and how to check it.</span></div>
       <div>{ic("naira")}<span><b>Built for here</b>Nigerian examples, naira prices, WhatsApp-first.</span></div>
       <div>{ic("growth")}<span><b>Grow one need at a time</b>Every solved need adds to what you know.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="audit-band">
+      <div><span class="eyebrow" style="color:#8FB0E3">Free AI audit</span><h2>Not sure where AI fits in your business?</h2><p>Tell us how your business runs and the problems you're facing. We audit it and email you a free PDF report: where AI helps most, what to fix first, and a 30-day plan.</p></div>
+      <div class="btns"><a class="btn btn-white" href="{R}audit/">Get my free AI audit</a></div>
     </div>
   </div>
 </section>

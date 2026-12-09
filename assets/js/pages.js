@@ -33,6 +33,30 @@
   document.querySelectorAll("[data-fc-note]").forEach(function (el) { el.textContent = dated ? fc.dateLabel + ", " + fc.timeLabel + ", on Google Meet." : "We'll send you the date, time and link on WhatsApp."; });
   document.querySelectorAll("[data-fc-thanks]").forEach(function (el) { el.textContent = dated ? "See you " + fc.dateLabel + ", " + fc.timeLabel + ", on Google Meet." : "We'll send you the date, time and Google Meet link on WhatsApp."; });
 
+  /* ---- home hero: rotate examples from different people ---- */
+  var J = document.querySelector("[data-journey]");
+  if (J && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    var EX = [
+      { who: "A shop owner's", need: "I'm busy every day but I can't tell if I'm making a profit.", sol: "<b>A simple pricing and sales sheet</b>, set up with AI on their phone.", win: "Profit clear on every sale", chips: ["Prompting", "Spreadsheets", "Checking answers", "Images", "Automation"] },
+      { who: "A job seeker's", need: "I keep applying for jobs and hearing nothing back.", sol: "<b>A sharper CV and cover letter</b>, written with AI in their own voice.", win: "Applications ready in one evening", chips: ["Prompting", "Writing", "Checking answers", "Research", "Interview practice"] },
+      { who: "A student's", need: "I have too much to read and not enough time before exams.", sol: "<b>Summaries, flashcards and practice questions</b> from their own notes.", win: "A study plan they can keep", chips: ["Prompting", "Summarising", "Checking answers", "Research", "Planning"] },
+      { who: "An office worker's", need: "Reports and emails take up my whole week.", sol: "<b>Report and email drafts with AI</b>, checked and finished in minutes.", win: "Hours back every week", chips: ["Prompting", "Writing", "Spreadsheets", "Checking answers", "Automation"] }
+    ];
+    var k = 0, q = function (sel) { return J.querySelector(sel); };
+    setInterval(function () {
+      k = (k + 1) % EX.length; var e = EX[k];
+      J.classList.add("swap");
+      setTimeout(function () {
+        q("[data-jwho]").textContent = e.who;
+        q("[data-jneed]").textContent = "\u201c" + e.need + "\u201d";
+        q("[data-jsol]").innerHTML = e.sol;
+        q("[data-jwin]").textContent = e.win;
+        q("[data-jchips]").innerHTML = e.chips.map(function (c, i) { return '<span class="' + (i < 3 ? "on" : "") + '">' + c + "</span>"; }).join("");
+        J.classList.remove("swap");
+      }, 350);
+    }, 5000);
+  }
+
   /* ---- testimonials (hidden until real ones exist) ---- */
   if (page === "home" && C.testimonials && C.testimonials.length) {
     var list = document.getElementById("testimonial-list");

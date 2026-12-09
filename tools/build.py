@@ -339,7 +339,7 @@ CURRICULUM_HTML = """<div class="table-wrap mt2"><table class="curr">
 # ------------------------------------------------------------------ FREE CLASS
 def free_class():
     R = "../"
-    return head("Free live AI class | Chada Tech", "Free live class: learn to use AI to reply customers, make a flyer and sell more. Live on Google Meet, follow on your phone.", "free-class/", R, og_title="Free live AI class | Chada Tech", og_desc="45 minutes, live on Google Meet. Learn 3 AI skills you can use the same day.") + '<body data-page="free-class">\n' + header(R) + f"""
+    return head("Free live AI class | Chada Tech", "Free live AI class for people new to AI: tell us your need and see it solved with AI, live on Google Meet. Follow on your phone.", "free-class/", R, og_title="Free live AI class | Chada Tech", og_desc="45 minutes, live on Google Meet. Learn 3 AI skills you can use the same day.") + '<body data-page="free-class">\n' + header(R) + f"""
 <main id="main">
 <section class="phero dark">
   <div class="mesh"></div><div class="gridlines"></div>
@@ -899,5 +899,5 @@ if __name__ == "__main__":
         page(f"store/{slug}/index.html", book_page(slug, title, col[c], aud, price, inside))
     for slug, title, sub, price, items in BUNDLES:
         page(f"store/{slug}/index.html", book_page(slug, title, "Bundle", sub, price, [], items))
-    page(f"store/{FREE[0]}/index.html", book_page(FREE[0], FREE[1], "Free ebook", "Everyone with a free account", 0, ["15 copy-paste prompts for the jobs that eat your day: replies, captions, pricing, records and planning", "Each prompt with a Nigerian example and how to adapt it", "A 15-minute daily routine that saves about an hour", "Free with a Chada Tech account"]))
+    page(f"store/{FREE[0]}/index.html", book_page(FREE[0], FREE[1], "Free ebook", "Everyone with a free account", 0, ["15 copy-paste prompts for the jobs that eat your day: customers, content, pricing, records and planning", "Each prompt with a Nigerian example and how to adapt it", "A 15-minute daily routine that saves about an hour", "Free with a Chada Tech account"]))
     print("Built pages for", SITE_URL)

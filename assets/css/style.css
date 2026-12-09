@@ -525,3 +525,5 @@ h2{font-size:clamp(1.75rem,5.5vw,2.75rem);letter-spacing:-.03em}
 .stage-card li::before{content:"";position:absolute;left:2px;top:12px;width:11px;height:6px;border-left:2.5px solid var(--light);border-bottom:2.5px solid var(--light);transform:rotate(-45deg)}
 .dark .prose p,.prose p{font-size:1.05rem}
 [id]{scroll-margin-top:84px}
+.journey .jcard p,.journey .jstep,.journey .jwin,.journey .chips{transition:opacity .35s}
+.journey.swap .jcard p,.journey.swap .jstep,.journey.swap .jwin,.journey.swap .chips{opacity:0}

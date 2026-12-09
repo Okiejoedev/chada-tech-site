@@ -13,11 +13,11 @@ ICONS.update({
 
 # need id, label, the problem in their words, what we set up first, matching ebook slug + title
 NEEDS = [
- ("sell", "Reply and sell faster", "“I spend hours answering the same customer questions.”", "Quick replies, a catalogue and follow-ups that answer for you.", "whatsapp-autopilot", "WhatsApp Business on Autopilot", "chat"),
+ ("sell", "Find more customers", "“Sales are slow and I don't know how to reach new people.”", "A simple plan to reach new customers: offers, small-budget ads and follow-ups, written with AI.", "small-budget-ads", "Ads on a Small Budget", "target"),
  ("content", "Post content that brings customers", "“I don't know what to post, and posting takes forever.”", "A month of posts, captions and flyers planned in one afternoon.", "content-machine", "The 30-Day Content Machine", "megaphone"),
  ("money", "Know my profit and keep records", "“I'm busy every day but I can't tell if I'm making money.”", "A simple pricing check and a 10-minute daily sales record.", "know-your-profit", "Know Your Profit", "naira"),
  ("time", "Save time on repeat work", "“The same admin eats my whole day.”", "Prompts and free tools that draft, sort and remind for you.", "automate-boring-work", "Automate the Boring Work", "clock"),
- ("career", "Get a job or a scholarship", "“My CV and statements aren't getting replies.”", "A sharper CV, cover letter and statement, written with AI in your voice.", "cv-linkedin-ai", "CV, Cover Letter and LinkedIn with AI", "cap"),
+ ("career", "Get a job or a scholarship", "“I keep applying and hearing nothing back.”", "A sharper CV, cover letter and statement, written with AI in your voice.", "cv-linkedin-ai", "CV, Cover Letter and LinkedIn with AI", "cap"),
  ("study", "Study smarter", "“I have too much to read and not enough time.”", "Summaries, flashcards and practice questions from your own notes.", "study-smarter", "Study Smarter with AI", "book"),
  ("start", "I'm new and not sure yet", "“Everyone talks about AI. I don't know where to start.”", "Your first useful prompts, on your phone, in plain language.", "prompting-from-zero", "Prompting from Zero", "compass"),
 ]
@@ -34,7 +34,7 @@ def home_v5(head, header, footer, TRACKS_HTML, R, VER):
     </article>''' for nid,label,quote,fix,slug,book,icon in NEEDS)
     faq = [
         ("Do I need to know anything about AI?", "No. Chada Tech is built for people who are new to AI. We start from zero, in plain language, with free apps on your phone."),
-        ("What does “start with your need” mean?", "Before we teach anything general, we ask what's slowing you down right now: replying customers, posting, pricing, your CV, studying. We set up an AI solution for that first, so you get a real result early. Then we build your general AI knowledge from there."),
+        ("What does “start with your need” mean?", "Before we teach anything general, we ask what's slowing you down right now: finding customers, pricing, paperwork, your CV, your studies. We set up an AI solution for that first, so you get a real result early. Then we build your general AI knowledge from there."),
         ("Is this legit?", "Yes. You can see the curriculum, the prices and how classes run before you pay, and you can attend a free class first. We only take payment through our official Paystack page, never into a personal account."),
         ("What do I need?", "A phone and data. A laptop helps but isn't required. Every tool we teach has a free version."),
         ("How do classes work?", "Live on Google Meet every Saturday. We share our screen and you follow on your phone. You get the recording, a handout and a short task after each class."),
@@ -60,13 +60,13 @@ def home_v5(head, header, footer, TRACKS_HTML, R, VER):
         <span>{ic("check")}No AI experience needed</span>
       </div>
     </div>
-    <div class="journey" aria-label="How Chada Tech works: your need, a tailored AI solution, then growing AI knowledge">
-      <div class="jcard j1"><span class="jstep">01 · Your need</span><p class="jq">“I spend 3 hours a day answering the same customer questions.”</p></div>
+    <div class="journey" data-journey aria-label="How Chada Tech works: your need, a tailored AI solution, then growing AI knowledge">
+      <div class="jcard j1"><span class="jstep">01 \u00b7 <span data-jwho>A shop owner's</span> need</span><p class="jq" data-jneed>\u201cI'm busy every day but I can't tell if I'm making a profit.\u201d</p></div>
       <div class="jline"></div>
-      <div class="jcard j2"><span class="jstep">02 · Tailored AI solution</span><p><b>Ready replies and a catalogue</b>, set up with you on your phone.</p><span class="jwin">{ic("check")} 2 hours saved every day</span></div>
+      <div class="jcard j2"><span class="jstep">02 \u00b7 Tailored AI solution</span><p data-jsol><b>A simple pricing and sales sheet</b>, set up with AI on their phone.</p><span class="jwin">{ic("check")} <span data-jwin>Profit clear on every sale</span></span></div>
       <div class="jline"></div>
       <div class="jcard j3"><span class="jstep">03 · Growing AI knowledge</span>
-        <div class="chips"><span class="on">Prompting</span><span class="on">Content</span><span class="on">Pricing</span><span>Spreadsheets</span><span>Automation</span></div>
+        <div class="chips" data-jchips><span class="on">Prompting</span><span class="on">Spreadsheets</span><span class="on">Checking answers</span><span>Images</span><span>Automation</span></div>
         <div class="meter"><span style="width:60%"></span></div><small>3 of 5 core skills</small>
       </div>
     </div>
@@ -224,7 +224,7 @@ def about_page(head, header, footer, R, VER):
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Who we help</span><h2>People new to AI, wherever they're starting from</h2></div>
     <div class="ways">
-      <div class="way"><div class="step">Business path</div><h3>People who sell or run a business</h3><ul><li>Reply and sell faster</li><li>Content that brings customers</li><li>Know your profit</li></ul><a class="btn btn-ghost" href="{R}join/?track=business">See the Business path</a></div>
+      <div class="way"><div class="step">Business path</div><h3>People who sell or run a business</h3><ul><li>Find more customers</li><li>Content that brings customers</li><li>Know your profit</li></ul><a class="btn btn-ghost" href="{R}join/?track=business">See the Business path</a></div>
       <div class="way"><div class="step">Professional path</div><h3>People who work, or are between jobs</h3><ul><li>Do your job faster</li><li>Stand out with a sharper CV</li><li>Automate repeat work</li></ul><a class="btn btn-ghost" href="{R}join/?track=professional">See the Professional path</a></div>
       <div class="way"><div class="step">Student path</div><h3>Students</h3><ul><li>Study smarter</li><li>Projects done honestly</li><li>Skills employers want</li></ul><a class="btn btn-ghost" href="{R}join/?track=student">See the Student path</a></div>
     </div>

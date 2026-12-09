@@ -255,7 +255,7 @@
 
   function renderHomeShelf() {
     var el = $("home-books"); if (!el) return;
-    var picks = ["whatsapp-autopilot", "know-your-profit", "content-machine", "win-scholarships"].map(function (s) { return bySlug[s]; });
+    var picks = ["know-your-profit", "cv-linkedin-ai", "study-smarter", "prompting-from-zero"].map(function (s) { return bySlug[s]; });
     el.innerHTML = picks.map(card).join("");
   }
 })();

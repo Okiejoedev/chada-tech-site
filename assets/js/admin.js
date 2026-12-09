@@ -11,10 +11,9 @@
   var sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
   var table = "class_registrations", rows = [], data = {};
   var COLS = {
-    class_registrations: ["created_at", "class_code", "full_name", "whatsapp", "what_they_do", "email", "heard_from", "consent_updates", "source"],
-    memberships: ["created_at", "track", "status", "full_name", "whatsapp", "email", "what_they_do", "founding", "paid_at", "renews_on", "proof_path", "consent_updates", "source", "notes"],
-    reply_kit_leads: ["created_at", "first_name", "whatsapp", "business_name", "what_they_sell", "city", "tone", "consent_updates", "source"],
-    profiles: ["created_at", "full_name", "whatsapp", "email", "consent_updates", "source"],
+    class_registrations: ["created_at", "class_code", "full_name", "whatsapp", "need", "what_they_do", "email", "heard_from", "consent_updates", "source"],
+    memberships: ["created_at", "track", "status", "full_name", "whatsapp", "email", "need", "what_they_do", "founding", "paid_at", "renews_on", "proof_path", "consent_updates", "source", "notes"],
+    profiles: ["created_at", "full_name", "whatsapp", "email", "need", "consent_updates", "source"],
     purchases: ["created_at", "product_slug", "amount_kobo", "reference", "status", "user_id"],
     products: ["slug", "title", "collection", "price_kobo", "wave", "status", "file_path"],
     book_interest: ["created_at", "product_slug", "user_id"]
@@ -57,7 +56,7 @@
         if (r.error) throw r.error; data[t] = r.data; $("n-" + t).textContent = r.data.length;
       });
     })).then(function () {
-      if (!data.class_registrations.length && !data.memberships.length && !data.reply_kit_leads.length)
+      if (!data.class_registrations.length && !data.memberships.length && !data.profiles.length)
         alertMsg("No rows visible. If you expected data, make sure your email is in the admins table (see README).");
       draw();
     }).catch(function (e) { alertMsg("Could not load data: " + e.message); });

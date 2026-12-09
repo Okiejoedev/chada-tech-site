@@ -9,10 +9,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://chadatech.com"
 if "--url" in sys.argv:
     SITE_URL = sys.argv[sys.argv.index("--url") + 1].rstrip("/")
-VER = "4"
+VER = "5"
 
-OG_TITLE = "Chada Tech: learn AI the practical way"
-OG_DESC = "Live online AI classes every Saturday, practical ebooks and a free class to start. Use AI at work the same day."
+OG_TITLE = "Chada Tech: start with what you need, grow into AI"
+OG_DESC = "AI for people new to AI. We solve your most urgent need with AI first, then grow your skills step by step. Free class to start."
 
 def head(title, desc, path, R, noindex=False, og_title=None, og_desc=None):
     url = SITE_URL + "/" + path
@@ -55,6 +55,7 @@ def header(R):
   <div class="wrap">
     <a class="logo" href="{R or './'}" aria-label="Chada Tech home"><img src="{R}assets/img/chada-tech-logo-horizontal-navy.svg" alt="Chada Tech" width="145" height="40"></a>
     <nav class="nav" aria-label="Main">
+      <a href="{R}about/">Our approach</a>
       <a href="{R}inner-circle/">Classes</a>
       <a href="{R}store/">Ebooks</a>
       <a href="{R}free-class/">Free class</a>
@@ -64,6 +65,7 @@ def header(R):
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false">{MENU_SVG}</button>
   </div>
   <div class="mobile-nav">
+    <a href="{R}about/">Our approach</a>
     <a href="{R}inner-circle/">Classes (Inner Circle)</a>
     <a href="{R}store/">Ebooks</a>
     <a href="{R}free-class/">Free class</a>
@@ -81,12 +83,13 @@ def footer(R, bar=True, extra_js=""):
     <div class="fgrid">
       <div>
         <img class="flogo" src="{R}assets/img/chada-tech-logo-horizontal-white.svg" alt="Chada Tech" width="145" height="40">
-        <p>Practical AI training for real work. Live online classes every Saturday, step-by-step ebooks and a community that helps you use AI the same day.</p>
+        <p>AI for people new to AI. We start with what you need today, tailor an AI solution to it, then grow your AI knowledge step by step.</p>
         <div class="footer-cta"><a class="btn btn-sm btn-white" href="#" data-c-href="whatsappCommunityLink" target="_blank" rel="noopener">Follow our WhatsApp channel</a></div>
       </div>
       <div>
         <h4>Learn AI</h4>
         <ul>
+          <li><a href="{R}about/">Our approach</a></li>
           <li><a href="{R}free-class/">Free class</a></li>
           <li><a href="{R}store/">Ebooks</a></li>
           <li><a href="{R}account/">My library</a></li>
@@ -121,6 +124,9 @@ def consent(R, prefix=""):
 <label class="check"><input type="checkbox" name="consent_updates"> <span>Send me free AI tips and class updates on WhatsApp. I can stop any time by replying STOP.</span></label>"""
 
 HONEYPOT = '<div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>'
+
+from home_v5 import need_options
+NEED_FIELD = '<div class="field"><label for="need">What do you need help with most right now?</label><select id="need" name="need" required>' + need_options() + '</select><div class="hint">We start with this, then build your wider AI skills.</div><div class="err-msg">Choose the one that fits you best.</div></div>'
 
 PHONE_FIELD = """<div class="field"><label for="whatsapp">WhatsApp number</label>
 <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0801 234 5678" required>
@@ -297,7 +303,7 @@ def TRACKS_HTML(R):
         <p class="for">You sell, run a business or are starting one. Learn to sell, market and run things faster with AI.</p>
         <p class="price" data-price="business">₦50,000</p>
         <p class="per">per 3 months · <span data-month="business"></span></p>
-        <ul><li>A 50-minute live class every Saturday</li><li>Recording, handout and a practical task</li><li>Your WhatsApp replies set up with you in Week 1</li><li>Every Chada Tech ebook free (30 titles)</li><li>Founding members keep this price at renewal</li></ul>
+        <ul><li>Your most urgent business need solved with AI in week 1</li><li>A 50-minute live class every Saturday</li><li>Recording, handout and a practical task</li><li>Every Chada Tech ebook free (30 titles)</li><li>Founding members keep this price at renewal</li></ul>
         <a class="btn" data-track-btn="business" href="{R}join/?track=business">Join the Business path</a>
       </div>
       <div class="track">
@@ -341,12 +347,12 @@ def free_class():
     <div class="grid grid-2" style="align-items:start;gap:40px">
       <div>
         <span class="pill-tag"><span class="dot"></span>Free · Live · 45 minutes</span>
-        <h1 style="font-size:clamp(2rem,7vw,3.2rem)">Your first AI class is free</h1>
-        <p class="sub">Learn to use AI to reply customers, make a sale flyer from a phone photo and sell more. Live on Google Meet, and you follow along on your phone.</p>
+        <h1 style="font-size:clamp(2rem,7vw,3.2rem)">Tell us your need. See it solved with AI, live.</h1>
+        <p class="sub">Your first class is free. Tell us what you need help with when you register, and we\'ll build the class around real needs like yours. Live on Google Meet, and you follow along on your phone.</p>
         <div class="next-chip"><span class="ic" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#EAF1FC">&#128197;</span><span><small>Next free class</small><span data-fc-date>Date coming soon</span></span></div>
         <div class="mini mt2" style="grid-template-columns:1fr">
-          <div><span><b>You'll leave with</b>Ready replies for your customers, a sale flyer from a phone photo, and answers to your questions.</span></div>
-          <div><span><b>Bring</b>Your phone, data and one product photo. A laptop is optional.</span></div>
+          <div><span><b>You'll leave with</b>An AI solution for a real need, the skill behind it, and answers to your own questions.</span></div>
+          <div><span><b>Bring</b>Your phone, data and the problem you want solved. No AI experience needed.</span></div>
         </div>
       </div>
       <form class="form-card" id="class-form" novalidate style="color:var(--ink)">
@@ -355,6 +361,7 @@ def free_class():
         <div class="form-alert" role="alert"></div>
         <div class="field"><label for="full_name">Full name</label><input id="full_name" name="full_name" type="text" autocomplete="name" maxlength="80" required><div class="err-msg">Please enter your name.</div></div>
         {PHONE_FIELD}
+        {NEED_FIELD}
         <div class="field"><label for="what_they_do">What do you sell or do?</label><input id="what_they_do" name="what_they_do" type="text" maxlength="120" placeholder="e.g. fashion, food, skincare, I work in HR, I'm a student" required><div class="err-msg">Tell us what you sell or do.</div></div>
         <div class="field"><label for="email">Email <span class="opt">(optional, for the recording link)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="120"><div class="err-msg">That email doesn't look right.</div></div>
         <div class="field"><label for="heard_from">How did you hear about us? <span class="opt">(optional)</span></label>
@@ -369,12 +376,12 @@ def free_class():
 </section>
 <section class="section tight">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">In 45 minutes</span><h2>What we'll do together</h2></div>
+    <div class="sec-head"><span class="eyebrow">In 45 minutes</span><h2>How the free class works</h2></div>
     <div class="weeks">
-      <div class="week"><span class="wk">Part 1</span><h3>Your first great prompt</h3><p>The 5-part prompt that gets useful answers from any AI app.</p></div>
-      <div class="week"><span class="wk">Part 2</span><h3>Replies that sell</h3><p>Write your "How much?" and "Last price?" replies and save them as shortcuts.</p></div>
-      <div class="week"><span class="wk">Part 3</span><h3>Photo to flyer</h3><p>Turn one product photo into a sale flyer, live.</p></div>
-      <div class="week"><span class="wk">Part 4</span><h3>Your questions</h3><p>Bring anything you want to do with AI. We'll answer live.</p></div>
+      <div class="week"><span class="wk">Part 1</span><h3>Your needs</h3><p>We take the needs people shared when they registered, and pick the most common ones.</p></div>
+      <div class="week"><span class="wk">Part 2</span><h3>Solved live</h3><p>We set up an AI solution for those needs on screen, step by step, on a phone.</p></div>
+      <div class="week"><span class="wk">Part 3</span><h3>The skill behind it</h3><p>The prompt and the idea behind the solution, so you can use it for other problems.</p></div>
+      <div class="week"><span class="wk">Part 4</span><h3>Your questions</h3><p>Bring your own situation. We'll answer live.</p></div>
     </div>
   </div>
 </section>
@@ -417,8 +424,8 @@ def inner_circle():
   <div class="mesh"></div><div class="gridlines"></div>
   <div class="wrap">
     <span class="pill-tag"><span class="dot"></span>The Inner Circle · live AI classes</span>
-    <h1 style="font-size:clamp(2.1rem,7.5vw,3.6rem);max-width:820px">One useful AI skill <span class="hl" style="background:linear-gradient(90deg,#8FB0E3,#c9dbf7);-webkit-background-clip:text;background-clip:text;color:transparent">every Saturday</span>, taught live.</h1>
-    <p class="sub">Pick your path, join live on Google Meet, and leave every class with something working on your phone. Paid once every 3 months.</p>
+    <h1 style="font-size:clamp(2.1rem,7.5vw,3.6rem);max-width:860px">Your need solved first. <span class="hl" style="background:linear-gradient(90deg,#8FB0E3,#c9dbf7);-webkit-background-clip:text;background-clip:text;color:transparent">Your AI skills grown every Saturday.</span></h1>
+    <p class="sub">Every member starts with their own need: we solve it with AI in your first week. Then we grow your general AI knowledge one Saturday at a time, live on Google Meet. Paid once every 3 months.</p>
     <div class="trust-row">
       <span><b style="color:#fff">50-minute</b>&nbsp;live classes</span><span><b style="color:#fff">Recordings</b>&nbsp;+ handouts</span><span><b style="color:#fff">Members'</b>&nbsp;WhatsApp group</span><span><b style="color:#fff">30 ebooks</b>&nbsp;included</span>
     </div>
@@ -443,12 +450,12 @@ def inner_circle():
 
 <section class="section bg-soft">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Starter course</span><h2>Your first 4 weeks</h2><p>New members start here, then a new practical topic every Saturday.</p></div>
+    <div class="sec-head"><span class="eyebrow">Starter course</span><h2>Your first 4 weeks</h2><p>Your need first, then the core AI skills that work for any problem. After week 4, a new practical topic every Saturday, and your next need.</p></div>
     <div class="weeks">
-      <div class="week"><span class="wk">Week 1</span><h3>Put your WhatsApp on autopilot</h3><p>Quick replies, greeting and away messages, a catalogue and an order link.</p></div>
-      <div class="week"><span class="wk">Week 2</span><h3>Turn posts into orders</h3><p>Captions that sell, a week of posts scheduled, and comments moved into DMs.</p></div>
-      <div class="week"><span class="wk">Week 3</span><h3>Get paid and track orders</h3><p>Payment links, a payment message and a simple sales record done with AI.</p></div>
-      <div class="week"><span class="wk">Week 4</span><h3>Photos, flyers and pricing</h3><p>Clean product photos, 3 flyers and prices that leave you real profit.</p></div>
+      <div class="week"><span class="wk">Week 1</span><h3>Your first win</h3><p>AI set up for the need you told us about, working on your own phone.</p></div>
+      <div class="week"><span class="wk">Week 2</span><h3>Prompting that works for anything</h3><p>The simple pattern behind every good AI answer, practised on your own tasks.</p></div>
+      <div class="week"><span class="wk">Week 3</span><h3>Your AI toolkit</h3><p>Words, images and spreadsheets: which free tool to use for what.</p></div>
+      <div class="week"><span class="wk">Week 4</span><h3>Make it stick</h3><p>Check AI answers, stay safe, build a daily AI routine and pick your next need.</p></div>
     </div>
   </div>
 </section>
@@ -462,7 +469,8 @@ def inner_circle():
     <h3 class="mt2">Questions</h3>
     <details><summary>How do I pay?</summary><p>Through our official Paystack page: card, bank transfer or USSD. Never into a personal account.</p></details>
     <details><summary>How long is membership?</summary><p>3 months per payment.</p></details>
-    <details><summary>When can I start?</summary><p>Any Saturday. New members start with the 4-week starter course.</p></details>
+    <details><summary>When can I start?</summary><p>Any Saturday. You tell us your need when you join, and your starter course begins with it.</p></details>
+    <details><summary>Do I need to know anything about AI?</summary><p>No. The Inner Circle is built for people new to AI.</p></details>
     <details><summary>What do I need?</summary><p>A phone and data. A laptop is optional.</p></details>
     <details><summary>What if I miss a class?</summary><p>Watch the recording and ask questions in the members' group.</p></details>
     <details><summary>I'm new to AI. Is that okay?</summary><p>Yes. We start from zero.</p></details>
@@ -487,6 +495,7 @@ def join():
       {PHONE_FIELD}
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required><div class="err-msg">Please enter a valid email (Paystack needs it for your receipt).</div></div>
       <div class="field"><label for="what_they_do">What do you sell or do?</label><input id="what_they_do" name="what_they_do" type="text" maxlength="120" placeholder="e.g. fashion, food, skincare" required><div class="err-msg">Tell us what you sell or do.</div></div>
+      {NEED_FIELD}
       <div class="field hidden" id="proof-field"><label for="proof">Proof of studentship</label><input id="proof" name="proof" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"><div class="hint">Student ID or admission letter. JPG, PNG or PDF, max 5 MB. Kept private and deleted 30 days after we check it.</div><div class="err-msg">Please add a JPG, PNG or PDF under 5 MB.</div></div>
       {consent(R)}
       {HONEYPOT}
@@ -686,11 +695,10 @@ def privacy():
     <h2>2. What we collect</h2>
     <ul>
       <li>Your name, WhatsApp number and email.</li>
-      <li>What you sell or do, and how you heard about us.</li>
+      <li>What you sell or do, what you need help with most, and how you heard about us. We use your need to tailor classes and recommendations to you.</li>
       <li>For the Student track: a proof of studentship (student ID or admission letter).</li>
       <li>For your Chada Tech account: your name, WhatsApp number, email, a securely stored password, and the ebooks you buy or ask to be told about.</li>
       <li>For ebook purchases: the amount, date and Paystack reference. Paystack handles your card or bank details; we never see them.</li>
-      <li>For the Reply Kit: your first name, WhatsApp number, business name, what you sell, city and chosen tone. <strong>The bank details you type into the Reply Kit never leave your phone.</strong> We never see or store them.</li>
     </ul>
     <h2>3. Why we use it (and our legal basis)</h2>
     <ul>
@@ -701,7 +709,7 @@ def privacy():
     <p>Supabase (our database), Paystack (payments) and our website host. They process data only on our instructions. Some of these providers may store data outside Nigeria, with safeguards required by law. <strong>We never sell your data.</strong></p>
     <h2>5. How long we keep it</h2>
     <ul>
-      <li>Free class and Reply Kit sign-ups: 12 months.</li>
+      <li>Free class sign-ups: 12 months.</li>
       <li>Your account and library: until you ask us to delete your account. Purchase records are kept as long as the law requires for financial records.</li>
       <li>Member and payment records: <span data-c="memberRecordsRetention">as long as the law requires</span>.</li>
       <li>Student proofs: deleted 30 days after we check them.</li>
@@ -711,7 +719,7 @@ def privacy():
     <h2>7. Security</h2>
     <p>Our database only lets visitors add a registration. Only signed-in Chada Tech team admins can read it. Student proofs are stored in a private folder.</p>
     <h2>8. Cookies and analytics</h2>
-    <p>We use a privacy-friendly visit counter to see which pages and posts bring visitors. The Reply Kit remembers on your own device that you've unlocked it, so you don't fill the form again.</p>
+    <p>We use a privacy-friendly visit counter to see which pages and posts bring visitors.</p>
   </div>
 </section>
 </main>
@@ -757,8 +765,8 @@ def store():
 <section class="section bg-grey" style="padding-top:40px">
   <div class="wrap">
     <span class="label">Ebook store</span>
-    <h1>Practical AI ebooks that pay for themselves</h1>
-    <p class="lead">Each ebook solves one job: a step-by-step process, copy-paste prompts, real naira examples and a template. Made for Nigerian businesses, careers and side hustles.</p>
+    <h1>One need. One ebook.</h1>
+    <p class="lead">Each ebook solves one specific need, step by step, written for people new to AI: copy-paste prompts, real naira examples and a template. Start with the need that matters most to you today.</p>
     <p class="small">Inner Circle members get every ebook free. <a href="{R}inner-circle/">See the Inner Circle</a></p>
     <nav class="store-nav" aria-label="Collections">{nav}</nav>
     <div id="shelves"><p class="small mt2">Loading the store…</p></div>
@@ -838,7 +846,6 @@ def admin():
         <button data-at="purchases">Purchases <span class="pill" id="n-purchases">0</span></button>
         <button data-at="products">Store <span class="pill" id="n-products">0</span></button>
         <button data-at="book_interest">Notify me <span class="pill" id="n-book_interest">0</span></button>
-        <button data-at="reply_kit_leads">Reply Kit leads <span class="pill" id="n-reply_kit_leads">0</span></button>
       </div>
       <div class="admin-bar">
         <input type="text" id="search" placeholder="Search name, number, business…">
@@ -873,14 +880,14 @@ def notfound():
 """ + footer(R, bar=False)
 
 if __name__ == "__main__":
-    from home_v4 import home_v4
-    page("index.html", home_v4(head, header, footer, TRACKS_HTML, "", VER))
+    from home_v5 import home_v5, about_page
+    page("index.html", home_v5(head, header, footer, TRACKS_HTML, "", VER))
+    page("about/index.html", about_page(head, header, footer, "../", VER))
     page("free-class/index.html", free_class())
     page("thanks/class/index.html", thanks_class())
     page("inner-circle/index.html", inner_circle())
     page("join/index.html", join())
     page("thanks/join/index.html", thanks_join())
-    page("reply-kit/index.html", reply_kit())
     page("privacy/index.html", privacy())
     page("refund/index.html", refund())
     page("admin/index.html", admin())

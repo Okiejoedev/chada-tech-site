@@ -23,6 +23,9 @@
     }
   });
 
+  /* ---- preselect the need from ?need= (links from the home page) ---- */
+  (function () { var n = CT.qs("need"), sel = document.getElementById("need"); if (n && sel && sel.querySelector('option[value="' + n.replace(/[^a-z]/g, "") + '"]')) sel.value = n; })();
+
   /* ---- free class: dated vs "next class" mode ---- */
   var fc = C.freeClass || {};
   var dated = !!(fc.dateLabel && fc.startISO && new Date(fc.startISO).getTime() + (fc.minutes || 45) * 60000 > Date.now());
@@ -46,7 +49,7 @@
         return CT.insert("class_registrations", {
           class_code: dated ? C.freeClass.code : "free-next",
           full_name: d.full_name, whatsapp: d.whatsapp,
-          what_they_do: d.what_they_do || null, email: d.email || null, heard_from: d.heard_from || null,
+          what_they_do: d.what_they_do || null, need: d.need || null, email: d.email || null, heard_from: d.heard_from || null,
           consent_privacy: true, consent_updates: d.consent_updates === "on",
           source: CT.source
         });
@@ -115,7 +118,7 @@
           return CT.insert("memberships", {
             track: key, status: open ? "pending" : "waitlist",
             full_name: d.full_name, whatsapp: d.whatsapp, email: d.email || null,
-            what_they_do: d.what_they_do || null, proof_path: path,
+            what_they_do: d.what_they_do || null, need: d.need || null, proof_path: path,
             consent_privacy: true, consent_updates: d.consent_updates === "on", source: CT.source
           });
         });
